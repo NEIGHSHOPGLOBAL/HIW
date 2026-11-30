@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "Home Interiors World",
+    "slug": "home-interiors-world",
+    "scheme": "homeinteriorsworld",
+    "platforms": ["ios", "android", "web"]
+  }
+}

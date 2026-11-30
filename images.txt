@@ -1,0 +1,30 @@
+Images that would improve the landing page (resources/views/src/views/HomeView.js)
+Currently using Unsplash stock photos as placeholders — swap in real ones when ready.
+
+1. HERO BACKGROUND (full-bleed, dark overlay applied automatically)
+   - A real, high-quality "before" room photo — ideally one that was actually
+     run through the AI Design Studio, so the hero is honest about the product.
+   - Landscape, at least 1800x1000px. Living room or bedroom reads best.
+   - Currently: Unsplash stock living room photo.
+
+2. FEATURED "CONCEPTS OUR AI HAS IMAGINED" GRID (4 images)
+   - Real AI-generated design renders from the Studio (one per room type/style
+     combo), not stock photos — this section's whole point is to show real
+     output. Replace resources/views/src/constants/sampleDesigns.js imageUrl
+     fields once you have 4 real generated designs you're happy to feature:
+       1. Living Room — any style
+       2. Kitchen — any style
+       3. Bedroom — any style
+       4. Dining Room — any style
+   - Landscape, at least 900x600px each.
+   - Currently: 4 Unsplash stock interior photos.
+
+3. OPTIONAL — BRAND MARK / FAVICON
+   - A real logo mark to replace the plain "HI" monogram in the header/footer
+     (resources/views/src/components/Header.js, Footer.js) and the browser
+     favicon (resources/views/app.json / app.config.cjs).
+   - Square, transparent background, at least 512x512px.
+
+Nothing else on the landing page currently depends on external images —
+everything else (icons, dividers, cards) is drawn with plain shapes/text,
+no icon images or illustrations needed.

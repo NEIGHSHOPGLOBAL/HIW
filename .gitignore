@@ -1,0 +1,25 @@
+node_modules/
+.env
+.env.local
+.env.production.local
+public/uploads/*
+!public/uploads/.gitkeep
+public/designs/*
+!public/designs/.gitkeep
+# Keep built SPA artifacts tracked for deploy convenience? No — build on CI/server.
+# But we deploy prebuilt public web files; ignore only generated heavy caches.
+resources/views/node_modules/
+resources/views/.expo/
+resources/views/web-build/
+resources/views/dist/
+admin/node_modules/
+admin/dist/
+dist/
+*.log
+.DS_Store
+.claude/
+olderui/
+hynt.co.in-*/
+*.zip
+professionalui/*.zip
+Home-Interiors-World-Blueprint.xlsx

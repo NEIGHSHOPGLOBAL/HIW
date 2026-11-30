@@ -1,0 +1,48 @@
+{
+  "name": "home-interiors-world",
+  "version": "1.0.0",
+  "description": "Home Interiors World — AI Design Studio + Smart Calculator + Professionals Marketplace + Super Admin",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "dev:backend": "node --watch server.js",
+    "dev:web": "cd resources/views && npx expo start --web",
+    "dev:full:web": "concurrently -n api,web -c blue,green \"npm run dev:backend\" \"npm run dev:web\"",
+    "build:web": "cd resources/views && npx expo export --platform web && node ../../scripts/copy-web-build.cjs",
+    "migrate": "node database/runMigrations.js",
+    "seed": "node database/runSeeders.js",
+    "migrate:seed": "npm run migrate && npm run seed"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~4.0.1",
+    "@react-navigation/native": "^7.0.14",
+    "@react-navigation/native-stack": "^7.2.0",
+    "axios": "^1.7.7",
+    "bcryptjs": "^2.4.3",
+    "cheerio": "^1.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "expo": "~52.0.46",
+    "expo-constants": "~17.0.8",
+    "expo-status-bar": "~2.0.1",
+    "express": "^4.21.0",
+    "image-size": "^1.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-native": "0.76.9",
+    "react-native-safe-area-context": "4.12.0",
+    "react-native-screens": "~4.4.0",
+    "react-native-web": "~0.19.13",
+    "sequelize": "^6.37.3",
+    "uuid": "^11.0.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "concurrently": "^9.1.0"
+  }
+}
