@@ -96,12 +96,19 @@ export default function ProfessionalSegmentView({ navigation, route }) {
       setLeads([]);
       return null;
     }
-    const [profile, myLeads, verification, portfolio] = await Promise.all([
+    // Login itself should not fail just because an optional dashboard panel
+    // (leads, verification, or portfolio) is temporarily unavailable.
+    const [profileResult, leadsResult, verificationResult, portfolioResult] = await Promise.allSettled([
       fetchMyProfile(),
       fetchMyLeads(),
       fetchMyVerification(),
       fetchMyPortfolio(),
     ]);
+    if (profileResult.status === 'rejected') throw profileResult.reason;
+    const profile = profileResult.value;
+    const myLeads = leadsResult.status === 'fulfilled' ? leadsResult.value : [];
+    const verification = verificationResult.status === 'fulfilled' ? verificationResult.value : null;
+    const portfolio = portfolioResult.status === 'fulfilled' ? portfolioResult.value : [];
     const mapped = mapDashboardProfessional(profile, { portfolio, verification });
     setMe(mapped);
     setLeads((myLeads || []).map(mapLeadToUi));
